@@ -1,0 +1,341 @@
+body {
+  background: radial-gradient(ellipse at center, #1a0033 0%, #000 70%), 
+              linear-gradient(45deg, #000428, #004e92, #2d1b69, #000428);
+  background-size: 100% 100%, 400% 400%;
+  animation: gradientShift 12s ease infinite;
+  margin: 0;
+  padding: 0;
+  height: 100vh; 
+  display: flex;
+  align-items: center; 
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Partículas flotantes de amor */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, #ffbb00, #ff5e00);
+  border-radius: 50%;
+  animation: float 8s infinite ease-in-out;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Corazones flotantes */
+.heart {
+  position: absolute;
+  color: #ff69b4;
+  font-size: 20px;
+  animation: floatHeart 12s infinite ease-in-out;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(100vh) rotate(0deg) scale(0.5);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(50vh) rotate(180deg) scale(1);
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* Nebulosa romántica */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 105, 180, 0.15), rgba(138, 43, 226, 0.1), transparent);
+  animation: nebulaFloat 20s infinite ease-in-out;
+  pointer-events: none;
+}
+
+@keyframes nebulaFloat {
+  0%, 100% { 
+    transform: translate(0, 0) rotate(0deg) scale(1); 
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translate(50px, -80px) rotate(90deg) scale(1.3); 
+    opacity: 0.5;
+  }
+  50% { 
+    transform: translate(-40px, 60px) rotate(180deg) scale(0.8); 
+    opacity: 0.4;
+  }
+  75% { 
+    transform: translate(-80px, -40px) rotate(270deg) scale(1.1); 
+    opacity: 0.3;
+  }
+}
+
+/* Planetas románticos */
+.planet {
+  position: absolute;
+  border-radius: 50%;
+  animation: planetOrbit 30s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes planetOrbit {
+  from { transform: rotate(0deg) translateX(300px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(300px) rotate(-360deg); }
+}
+
+/* Estrellas del amor */
+.star {
+  position: absolute;
+  background: white;
+  animation: starTwinkle 3s infinite ease-in-out;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+@keyframes starTwinkle {
+  0%, 100% { 
+    opacity: 0.4; 
+    transform: scale(1); 
+    filter: drop-shadow(0 0 3px white);
+  }
+  50% { 
+    opacity: 1; 
+    transform: scale(1.2); 
+    filter: drop-shadow(0 0 8px #ff69b4);
+  }
+}
+
+/* Constelación del amor */
+.constellation {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 105, 180, 0.5), transparent);
+  transform-origin: bottom;
+  animation: constellationGlow 6s infinite ease-in-out;
+}
+
+@keyframes constellationGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* Frases románticas flotantes */
+.romantic-phrase {
+  position: absolute;
+  color: #ffd700;
+  font-family: 'Georgia', serif;
+  font-size: 16px;
+  font-style: italic;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 215, 0, 0.6);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  animation: phraseFloat 15s infinite ease-in-out;
+}
+
+@keyframes phraseFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(100vh) translateX(-50%) scale(0.8);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(80vh) translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(40vh) translateX(-50%) scale(1);
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(10vh) translateX(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10vh) translateX(-50%) scale(0.8);
+  }
+}
+
+.flower {
+  height: 200px;
+  width: 200px;
+  margin: 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: transparent; 
+  animation: pulsate 2s infinite;
+  z-index: 5;
+}
+
+.text-above,
+.text-below {
+    position: absolute;
+    text-align: center;
+    color: #fff;
+    font-size: 25px;
+    font-family: 'Georgia', serif;
+    text-shadow: 0 0 20px rgba(255, 187, 0, 0.8), 0 0 40px rgba(255, 94, 0, 0.6);
+    animation: textGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes textGlow {
+  from {
+    text-shadow: 0 0 20px rgba(255, 187, 0, 0.8), 0 0 40px rgba(255, 94, 0, 0.6);
+  }
+  to {
+    text-shadow: 0 0 30px rgba(255, 187, 0, 1), 0 0 60px rgba(255, 94, 0, 0.8);
+  }
+}
+
+.text-above {
+    top: -60px; 
+}
+
+.text-below {
+    bottom: -60px; 
+}
+
+@keyframes pulsate {
+  0% {
+      transform: scale(1.5);
+  }
+  50% {
+      transform: scale(1.6);
+  }
+  100% {
+      transform: scale(1.5);
+  }
+}
+
+.mid {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000, #ff5e00, #000);
+  z-index: 4;
+  background-size: 5px 5px;
+  filter: drop-shadow(0 0 8px #682600);
+}
+
+.Petal1 {
+  position: absolute;
+  left: 40px;
+  z-index: 3;
+  width: 120px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5e00, #ffbb00);
+  filter: drop-shadow(0 0 5px #e05200);
+}
+
+.Petal1.p1 {
+  transform: rotate(22.5deg);
+}
+.Petal1.p2 {
+  transform: rotate(67.5deg);
+}
+.Petal1.p3 {
+  transform: rotate(110.5deg);
+}
+.Petal1.p4 {
+  transform: rotate(157.5deg);
+}
+
+.Petal2 {
+  position: absolute;
+  left: 0;
+  z-index: 2;
+  width: 200px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5e00, #fbd702);
+  filter: drop-shadow(0 0 5px #e05200);
+}
+
+.Petal2.p1 {
+}
+
+.Petal2.p2 {
+  transform: rotate(90deg);
+}
+.Petal2.p3 {
+  transform: rotate(45deg);
+}
+
+.Petal2.p4 {
+  transform: rotate(135deg);
+}
+
+.Petal3 {
+  position: absolute;
+  left: 0px;
+  z-index: 1;
+  width: 200px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff5e00, #fbd702);
+  filter: drop-shadow(0 0 2px #fbd702);
+}
+
+.Petal3.p1 {
+  transform: rotate(22.5deg);
+}
+.Petal3.p2 {
+  transform: rotate(67.5deg);
+}
+.Petal3.p3 {
+  transform: rotate(110.5deg);
+}
+.Petal3.p4 {
+  transform: rotate(157.5deg);
+}

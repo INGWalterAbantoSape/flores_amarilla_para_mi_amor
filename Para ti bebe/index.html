@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Flower</title>
+</head>
+<body>
+    <!-- Partículas y corazones flotantes -->
+    <div class="particles" id="particles"></div>
+    <div class="particles" id="hearts"></div>
+    <div class="particles" id="phrases"></div>
+    
+    <!-- Nebulosas románticas -->
+    <div class="nebula" style="width: 200px; height: 200px; top: 10%; left: 5%; animation-delay: 0s;"></div>
+    <div class="nebula" style="width: 300px; height: 300px; top: 50%; right: 10%; animation-delay: 5s;"></div>
+    <div class="nebula" style="width: 150px; height: 150px; top: 70%; left: 20%; animation-delay: 10s;"></div>
+
+    <!-- Planetas del amor -->
+    <div class="planet" style="width: 15px; height: 15px; top: 30%; left: 50%; background: radial-gradient(circle, #ff69b4, #8a2be2); animation-duration: 25s;"></div>
+    <div class="planet" style="width: 10px; height: 10px; top: 40%; left: 50%; background: radial-gradient(circle, #ffbb00, #ff5e00); animation-duration: 40s; animation-direction: reverse;"></div>
+
+    <!-- Estrellas románticas -->
+    <div class="star" style="width: 8px; height: 8px; top: 20%; left: 15%; animation-delay: 0s;"></div>
+    <div class="star" style="width: 6px; height: 6px; top: 25%; left: 85%; animation-delay: 1s;"></div>
+    <div class="star" style="width: 10px; height: 10px; top: 65%; left: 8%; animation-delay: 2s;"></div>
+    <div class="star" style="width: 7px; height: 7px; top: 80%; left: 90%; animation-delay: 3s;"></div>
+    <div class="star" style="width: 9px; height: 9px; top: 35%; left: 5%; animation-delay: 1.5s;"></div>
+    <div class="star" style="width: 8px; height: 8px; top: 15%; right: 12%; animation-delay: 2.5s;"></div>
+    <div class="star" style="width: 6px; height: 6px; top: 55%; right: 25%; animation-delay: 0.5s;"></div>
+    <div class="star" style="width: 11px; height: 11px; top: 75%; right: 15%; animation-delay: 4s;"></div>
+
+    <!-- Constelaciones del amor -->
+    <div class="constellation" style="top: 20%; left: 30%; transform: rotate(45deg); animation-delay: 0s;"></div>
+    <div class="constellation" style="top: 60%; right: 20%; transform: rotate(-30deg); animation-delay: 2s;"></div>
+    <div class="constellation" style="top: 40%; left: 80%; transform: rotate(60deg); animation-delay: 4s;"></div>
+
+    <div class="flower">
+        <div class="text-above">De tu marido Walter Abanto</div>
+        <div class="mid">
+        </div>
+        <div class="Petal1 p1">
+        </div>
+        <div class="Petal1 p2">
+        </div>
+        <div class="Petal1 p3">
+        </div>
+        <div class="Petal1 p4">
+        </div>
+        <div class="Petal2 p1">
+        </div>
+        <div class="Petal2 p2">
+        </div>
+        <div class="Petal2 p3">
+        </div>
+        <div class="Petal2 p4">
+        </div>
+        <div class="Petal3 p1">
+        </div>
+        <div class="Petal3 p2">
+        </div>
+        <div class="Petal3 p3">
+        </div>
+        <div class="Petal3 p4">
+        </div>
+        <div class="text-below">Para ti bebe</div>
+    </div>
+
+    <script>
+        // Frases románticas para el día de las flores amarillas
+        const romanticPhrases = [
+            "Las flores amarillas simbolizan mi amor eterno",
+            "En cada pétalo amarillo vive nuestro amor",
+            "Eres el sol que ilumina mis días",
+            "Las flores amarillas traen felicidad infinita",
+            "Tu sonrisa brilla más que estas flores",
+            "El amarillo es el color de nuestros sueños",
+            "Como girasoles, siempre busco tu luz",
+            "Cada flor amarilla es una promesa de amor",
+            "Eres mi primavera eterna, mi vida",
+            "Las flores amarillas despiertan el alma enamorada"
+        ];
+
+        // Generar partículas, corazones y frases dinámicamente
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const heartsContainer = document.getElementById('hearts');
+            const phrasesContainer = document.getElementById('phrases');
+            const particleCount = 25;
+            const heartCount = 8;
+            
+            // Limpiar elementos anteriores
+            particlesContainer.innerHTML = '';
+            heartsContainer.innerHTML = '';
+            phrasesContainer.innerHTML = '';
+            
+            // Crear partículas doradas
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (6 + Math.random() * 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+            
+            // Crear corazones flotantes
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '♥';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 12 + 's';
+                heart.style.animationDuration = (10 + Math.random() * 6) + 's';
+                heart.style.fontSize = (15 + Math.random() * 15) + 'px';
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Crear frases románticas flotantes
+        function createRomanticPhrase() {
+            const phrasesContainer = document.getElementById('phrases');
+            const phrase = document.createElement('div');
+            const randomPhrase = romanticPhrases[Math.floor(Math.random() * romanticPhrases.length)];
+            
+            phrase.className = 'romantic-phrase';
+            phrase.textContent = randomPhrase;
+            phrase.style.left = (20 + Math.random() * 60) + '%';
+            phrase.style.animationDelay = '0s';
+            phrase.style.animationDuration = (12 + Math.random() * 60) + 's';
+            
+            phrasesContainer.appendChild(phrase);
+            
+            // Eliminar la frase después de la animación
+            setTimeout(() => {
+                if (phrase.parentNode) {
+                    phrase.parentNode.removeChild(phrase);
+                }
+            }, 60000);
+        }
+
+        // Crear partículas al cargar la página
+        createParticles();
+
+        // Recrear partículas cada 15 segundos
+        setInterval(createParticles, 15000);
+
+        // Crear frases románticas cada 4-8 segundos
+        function scheduleNextPhrase() {
+            setTimeout(() => {
+                createRomanticPhrase();
+                scheduleNextPhrase();
+            }, 2000 + Math.random() * 2000);
+        }
+        scheduleNextPhrase();
+
+        // Crear efecto de estrella fugaz ocasional
+        function createShootingStar() {
+            const star = document.createElement('div');
+            star.style.position = 'absolute';
+            star.style.width = '3px';
+            star.style.height = '3px';
+            star.style.background = 'linear-gradient(45deg, white, #ff69b4)';
+            star.style.borderRadius = '50%';
+            star.style.boxShadow = '0 0 10px #ff69b4, 0 0 20px #ff69b4, 0 0 30px #ff69b4';
+            star.style.top = Math.random() * 30 + '%';
+            star.style.left = '-10px';
+            star.style.zIndex = '1';
+            
+            document.body.appendChild(star);
+            
+            // Animar la estrella fugaz
+            star.animate([
+                { transform: 'translateX(-10px) translateY(0px)', opacity: 0 },
+                { transform: 'translateX(50vw) translateY(30px)', opacity: 1 },
+                { transform: 'translateX(110vw) translateY(60px)', opacity: 0 }
+            ], {
+                duration: 2000,
+                easing: 'ease-out'
+            }).onfinish = () => star.remove();
+        }
+
+        // Crear estrella fugaz cada 10-20 segundos
+        setInterval(() => {
+            if (Math.random() < 0.7) createShootingStar();
+        }, 10000 + Math.random() * 10000);
+    </script>
+</body>
+</html>
